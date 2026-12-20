@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDM Rapor Ngaji — MTs Islamiyah Nguwok</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/print.css" media="print" />
+</head>
+<body>
+  <!-- ================= LOGIN VIEW ================= -->
+  <section id="loginView" class="auth-wrapper no-print">
+    <div class="auth-card">
+      <div class="auth-logos">
+        <img src="images/logo-kemenag.png" alt="Logo Kemenag" />
+        <img src="images/logo-madrasah.png" alt="Logo Madrasah" />
+      </div>
+      <h1>RDM Rapor Ngaji</h1>
+      <p class="subtitle">MTs Islamiyah Nguwok — Tahfidz &amp; Tahsin</p>
+
+      <form id="loginForm">
+        <label for="semesterSelect">Semester Aktif</label>
+        <select id="semesterSelect" required>
+          <option value="">Memuat semester...</option>
+        </select>
+
+        <label for="usernameInput">Username</label>
+        <input id="usernameInput" type="text" autocomplete="username" required placeholder="contoh: admin atau guru_1" />
+
+        <label for="passwordInput">Password</label>
+        <input id="passwordInput" type="password" autocomplete="current-password" required placeholder="Masukkan password" />
+
+        <button type="submit" id="loginBtn">Masuk</button>
+        <p id="loginError" class="error-text" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= APP VIEW ================= -->
+  <div id="appView" hidden>
+    <header class="topbar no-print">
+      <div>
+        <strong>RDM Rapor Ngaji</strong>
+        <span id="sessionBadge" class="badge"></span>
+      </div>
+      <div class="topbar-actions">
+        <button id="toggleLockBtn" class="btn-secondary" hidden>Kunci Semester</button>
+        <button id="logoutBtn" class="btn-danger">Keluar</button>
+      </div>
+    </header>
+
+    <main class="container no-print">
+      <div class="toolbar">
+        <div class="field">
+          <label for="kelompokFilter">Kelompok</label>
+          <select id="kelompokFilter"></select>
+        </div>
+        <div class="field">
+          <label for="searchInput">Cari Siswa</label>
+          <input id="searchInput" type="search" placeholder="Nama atau No. Induk..." />
+        </div>
+        <div class="toolbar-buttons">
+          <button id="printStudentBtn" class="btn-secondary" disabled>Cetak 1 Siswa (A4)</button>
+          <button id="printGroupBtn" class="btn-primary">Cetak 1 Kelompok (A4)</button>
+        </div>
+      </div>
+
+      <p id="statusBanner" class="status-banner">Siap.</p>
+
+      <div class="table-wrap">
+        <table id="studentTable">
+          <thead>
+            <tr>
+              <th>Kelompok</th>
+              <th>No. Induk</th>
+              <th>Nama Siswa</th>
+              <th>Target / Jilid</th>
+              <th>Capaian Surah</th>
+              <th>Catatan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="studentTbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- ================= AREA CETAK A4 (2 HALAMAN / SISWA) ================= -->
+    <section id="printArea" class="print-only"></section>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
