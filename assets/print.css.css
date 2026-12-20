@@ -1,0 +1,60 @@
+@page {
+  size: A4 portrait;
+  margin: 10mm 12.7mm 12.7mm 12.7mm;
+}
+
+.no-print { display: none !important; }
+.print-only { display: block !important; }
+
+.rapor-page {
+  page-break-after: always;
+  break-after: page;
+  font-family: "Times New Roman", Georgia, serif;
+  color: #000;
+}
+.rapor-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.kop-surat {
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #0f5132;
+  margin-bottom: 10px;
+}
+.kop-surat img {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  display: block;
+}
+.kop-tengah { text-align: center; line-height: 1.25; }
+.kop-tengah .yayasan { font-size: 11pt; font-weight: 700; }
+.kop-tengah .madrasah { font-size: 13pt; font-weight: 700; }
+.kop-tengah .meta { font-size: 8.5pt; }
+.kop-tengah .alamat { font-size: 8pt; font-style: italic; }
+
+.judul-box {
+  background: #ececec;
+  border: 1px solid #222;
+  text-align: center;
+  font-weight: 700;
+  padding: 6px;
+  margin: 8px 0 12px;
+  font-size: 10.5pt;
+}
+
+.identitas-table, .nilai-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+}
+.nilai-table th, .nilai-table td {
+  border: 1px solid #222;
+  padding: 5px 7px;
+}
+.identitas-table td { padding: 3px 4px; }
